@@ -92,8 +92,24 @@ export function EmpireMap3DScene({ eraId, highlightCityId }: SceneProps) {
 
   return (
     <>
-      {/* Camera: orthographic, framing the NDC square (-1..1 on both axes). */}
-      <OrthographicCamera makeDefault zoom={1} position={[0, 0, 10]} near={-100} far={100} />
+      {/*
+        Camera: orthographic, framing the NDC square (-1..1 on both axes).
+        drei's OrthographicCamera defaults to a ±100 frustum; we must set
+        left/right/top/bottom explicitly so NDC-sized geometry fills the view.
+        Position it up-and-back so the extrusions read as 3D immediately.
+      */}
+      <OrthographicCamera
+        makeDefault
+        zoom={1}
+        left={-1.15}
+        right={1.15}
+        top={0.86}
+        bottom={-0.86}
+        near={-100}
+        far={100}
+        position={[0.6, -0.7, 3]}
+        rotation={[0.23, -0.18, 0]}
+      />
 
       {/* Lighting: a warm low Roman sun + cool fill. */}
       <ambientLight intensity={0.55} color="#f5e6c8" />

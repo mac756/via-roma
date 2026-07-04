@@ -82,7 +82,6 @@ export function EmpireMap3D({ eraId, highlightCityId }: EmpireMap3DProps) {
                 <Canvas
                   dpr={[1, 2]}
                   gl={{ alpha: true, antialias: true }}
-                  style={{ pointerEvents: 'none' }}
                 >
                   <EmpireMap3DScene
                     eraId={eraId}
