@@ -1,0 +1,29 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "year_string": "A.D. 476", "region": "Eastern Empire (survivor)", "status": "survivor" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [19.0, 44.0], [23.0, 41.0], [29.0, 41.0], [33.0, 42.0], [40.0, 43.0],
+          [45.0, 39.0], [48.0, 36.5], [46.0, 33.0], [42.0, 18.0], [33.0, 22.5],
+          [27.0, 37.0], [23.0, 38.0], [19.0, 41.0], [19.0, 44.0]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "year_string": "A.D. 476", "region": "Fallen West (barbarian kingdoms)", "status": "fallen" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-9.5, 36.0], [-9.5, 51.0], [2.5, 51.0], [7.0, 53.0], [10.0, 53.5], [12.2, 49.5],
+          [16.0, 48.5], [19.0, 44.0], [19.0, 41.0], [14.5, 38.0], [12.5, 37.5], [9.5, 36.5],
+          [3.0, 36.0], [-5.0, 35.5], [-9.5, 36.0]
+        ]]
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import React, { useRef } from 'react';
 import { Hud } from './Hud';
 import { EventCard } from './EventCard';
 import { EventResult } from './EventResult';
-import { EmpireMap } from './EmpireMap';
+import { EmpireMap3D as EmpireMap } from './EmpireMap3D';
 import { useGame } from '@/game/state/GameContext';
 import { currentEvent } from '@/game/state/gameReducer';
 import { ERAS } from '@/game/content/eras';
@@ -82,7 +82,7 @@ export function GameScreen() {
                 <EmpireMap eraId={era.id} highlightCityId={highlightCity} />
               </div>
               <p className="font-body mt-2 text-center text-xs italic text-marble-400">
-                The empire at this moment in your journey. Click a city to learn more.
+                The empire at this moment in your journey. Drag to tilt the 3D relief · click a city to learn more.
               </p>
             </div>
           </div>

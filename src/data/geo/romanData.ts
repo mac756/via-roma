@@ -10,11 +10,16 @@
  * geographically accurate.
  *
  * Era → snapshot mapping:
- *   foundation (753–509 BC) → 500 B.C.
- *   republic   (509–27 BC)  → 60 B.C.  (post-Punic-Wars Republic)
- *   pax       (27 BC–180 AD)→ A.D. 117 (Trajan's maximum extent)
- *   crisis     (235–284 AD) → A.D. 117 (still nominally the same borders)
- *   fall       (284–476 AD) → A.D. 117, with the western provinces fading
+ *   foundation (753–509 BC) → 500 B.C.         (real data)
+ *   republic   (509–27 BC)  → 60 B.C.          (real data)
+ *   pax       (27 BC–180 AD)→ A.D. 117         (real data, Trajan's max extent)
+ *   crisis     (235–284 AD) → A.D. 260         (hand-authored: 3-way fracture)
+ *   fall       (284–476 AD) → A.D. 395 / 476   (hand-authored: split, then west falls)
+ *
+ * Post-117-AD extents are simplified hand-authored GeoJSON based on the
+ * documented historical frontiers (Gallic/Palmyrene secession, Diocletian's
+ * reunited-but-Dacia-lost borders, the 395 East/West split, and the 476
+ * Western collapse). They live in ./eraExtent/.
  *
  * Source: https://github.com/siriusbontea/roman-empire (BSD-3-Clause)
  */
@@ -29,6 +34,12 @@ import extentTopo from './raw/extent.topojson.json';
 import landTopo from './raw/land.topojson.json';
 import lakesTopo from './raw/lakes.topojson.json';
 import riversTopo from './raw/rivers.topojson.json';
+
+// Hand-authored post-peak era extents (simplified GeoJSON, see header doc).
+import crisisExtent from './eraExtent/ad260-crisis.json';
+import diocletianExtent from './eraExtent/ad300-diocletian.json';
+import theodosiusExtent from './eraExtent/ad395-theodosius-split.json';
+import finalWestExtent from './eraExtent/ad476-final-west.json';
 
 // ---- TopoJSON → GeoJSON conversion (memoized) ----
 
@@ -68,20 +79,54 @@ export const ERA_YEAR_SNAPSHOT: Record<EraId, string> = {
   foundation: '500 B.C.',
   republic: '60 B.C.',
   pax: 'A.D. 117',
-  crisis: 'A.D. 117',
-  fall: 'A.D. 117',
+  crisis: 'A.D. 260',
+  fall: 'A.D. 476',
 };
 
 /**
- * The Roman extent for a given era — the real territorial polygons from the
- * snapshot that best represents Rome's reach at that point in history.
+ * The Roman extent for a given era — real territorial polygons for the rise
+ * (from the siriusbontea data), and hand-authored era-accurate extents for
+ * the Crisis and Fall so the collapse is *visible*, not faked by tint alone.
+ *
+ * For Crisis/Fall the returned FeatureCollection may include features with
+ * `properties.status === 'lost'` / `'fallen'` — regions Rome no longer holds.
+ * Callers that only want held territory should filter on status.
  */
 export function extentForEra(era: EraId): FeatureCollection {
+  // Crisis & Fall use hand-authored simplified extents.
+  if (era === 'crisis') return crisisExtent as unknown as FeatureCollection;
+  if (era === 'fall') return finalWestExtent as unknown as FeatureCollection;
+
+  // Rise eras use the real snapshot data.
   const year = ERA_YEAR_SNAPSHOT[era];
   const features = ALL_EXTENT.features.filter(
     (f) => (f.properties as { year_string?: string } | null)?.year_string === year,
   );
   return { type: 'FeatureCollection', features };
+}
+
+/** Regions Rome *holds* for a given era (excludes 'lost'/'fallen'). */
+export function heldExtentForEra(era: EraId): FeatureCollection {
+  const all = extentForEra(era);
+  return {
+    type: 'FeatureCollection',
+    features: all.features.filter((f) => {
+      const status = (f.properties as { status?: string } | null)?.status;
+      return status !== 'lost' && status !== 'fallen';
+    }),
+  };
+}
+
+/** Regions Rome has *lost* for a given era (the visible collapse). */
+export function lostExtentForEra(era: EraId): FeatureCollection {
+  const all = extentForEra(era);
+  return {
+    type: 'FeatureCollection',
+    features: all.features.filter((f) => {
+      const status = (f.properties as { status?: string } | null)?.status;
+      return status === 'lost' || status === 'fallen';
+    }),
+  };
 }
 
 /**
@@ -123,3 +168,23 @@ export const ERA_VIEW: Record<
 };
 
 export type { Geometry };
+
+// ---- 3D map support ---------------------------------------------------
+
+/** Diocletian-era reunited extent (potential Crisis-resolution view). */
+export const DIOCLETIAN_EXTENT = diocletianExtent as unknown as FeatureCollection;
+/** Theodosius-era East/West split (395 AD). */
+export const THEODOSIUS_EXTENT = theodosiusExtent as unknown as FeatureCollection;
+
+/**
+ * Rough territory "power level" (0..1) per era, drives the height of 3D
+ * extrusions in the hybrid map: a small Latium nub grows into a towering
+ * Mediterranean-spanning block at the Pax, then erodes through Crisis/Fall.
+ */
+export const EXTENT_POWER: Record<EraId, number> = {
+  foundation: 0.15,
+  republic: 0.45,
+  pax: 1.0,
+  crisis: 0.55,
+  fall: 0.25,
+};
