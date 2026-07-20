@@ -78,7 +78,9 @@ export const RIVERS: FeatureCollection = feature(
 export const ERA_YEAR_SNAPSHOT: Record<EraId, string> = {
   foundation: '500 B.C.',
   republic: '60 B.C.',
-  pax: 'A.D. 117',
+  // 'All Periods' is the cumulative union of all extent layers = the empire
+  // at its widest. (The 'A.D. 117' layer alone is only Trajan's eastern gains.)
+  pax: 'All Periods',
   crisis: 'A.D. 260',
   fall: 'A.D. 476',
 };
@@ -154,17 +156,18 @@ export function extentToneForEra(era: EraId): 'rise' | 'peak' | 'decline' {
 
 /**
  * Map view (projection center + zoom) per era.
- * Tuned so each era's relevant territory is nicely framed.
+ * Scales are computed to fit each era's relevant region into the 800×600
+ * viewBox with comfortable margins, so territory is always well-framed.
  */
 export const ERA_VIEW: Record<
   EraId,
   { center: [number, number]; scale: number }
 > = {
-  foundation: { center: [12.5, 41.9], scale: 3800 },   // Latium / Italy
-  republic: { center: [12.0, 38.0], scale: 1500 },     // central Mediterranean
-  pax: { center: [18.0, 39.0], scale: 1050 },          // whole empire
-  crisis: { center: [18.0, 39.0], scale: 1050 },
-  fall: { center: [14.0, 40.0], scale: 1300 },         // west-focused
+  foundation: { center: [12.5, 41.5], scale: 5000 },  // Latium only
+  republic: { center: [10, 39], scale: 730 },          // Italy + western Med
+  pax: { center: [17, 38], scale: 580 },               // whole empire (cumulative)
+  crisis: { center: [17, 38], scale: 610 },            // whole empire, provinces fracturing
+  fall: { center: [17, 38], scale: 610 },              // east survivor + fallen west
 };
 
 export type { Geometry };

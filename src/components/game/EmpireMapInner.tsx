@@ -110,25 +110,31 @@ export function EmpireMapInner({
         }
       </Geographies>
 
-      {/* 4. Roman extent for this era — the star of the show */}
+      {/* 4. Roman extent for this era — the star of the show.
+            Lost/fallen provinces (Crisis/Fall) render as grey ghosts so the
+            collapse is visible against the held (porphyry) territory. */}
       <Geographies geography={extent}>
         {({ geographies }: { geographies: any[] }) =>
-          geographies.map((geo, i) => (
-            <Geography
-              key={`extent-${eraId}-${i}`}
-              geography={geo}
-              fill={extentFill}
-              stroke={extentStroke}
-              strokeWidth={0.5}
-              style={{
-                default: {
-                  transition: 'fill 0.6s ease, opacity 0.8s ease',
-                  opacity: tone === 'decline' ? 0.7 : 1,
-                },
-                hover: { fill: extentFill, opacity: 1 },
-              }}
-            />
-          ))
+          geographies.map((geo, i) => {
+            const status = geo.properties?.status;
+            const isLost = status === 'lost' || status === 'fallen';
+            return (
+              <Geography
+                key={`extent-${eraId}-${i}`}
+                geography={geo}
+                fill={isLost ? '#7c7464' : extentFill}
+                stroke={isLost ? '#5d5749' : extentStroke}
+                strokeWidth={0.5}
+                style={{
+                  default: {
+                    transition: 'fill 0.6s ease, opacity 0.8s ease',
+                    opacity: isLost ? 0.4 : tone === 'decline' ? 0.85 : 1,
+                  },
+                  hover: { fill: isLost ? '#7c7464' : extentFill, opacity: 1 },
+                }}
+              />
+            );
+          })
         }
       </Geographies>
 

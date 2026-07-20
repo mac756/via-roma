@@ -21,6 +21,9 @@ export const INITIAL_STATE: GameState = {
   log: [],
   seenEvents: [],
   turn: 0,
+  characterName: '',
+  age: 0,
+  reputation: 50,
 };
 
 /** Begin a brand-new game: title → persona select. */
@@ -29,7 +32,11 @@ function startNewGame(): GameState {
 }
 
 /** Persona chosen → apply starting resources, jump to first era intro. */
-function selectPersona(persona: PersonaId): GameState {
+function selectPersona(
+  persona: PersonaId,
+  name: string,
+  age: number,
+): GameState {
   const resources = startingResourcesFor(persona);
   return {
     ...INITIAL_STATE,
@@ -38,6 +45,9 @@ function selectPersona(persona: PersonaId): GameState {
     resources,
     eraIndex: 0,
     eventIndex: 0,
+    characterName: name,
+    age,
+    reputation: 50,
   };
 }
 
@@ -66,7 +76,7 @@ export function reducer(state: GameState, action: GameAction): GameState {
       return startNewGame();
 
     case 'SELECT_PERSONA':
-      return selectPersona(action.persona);
+      return selectPersona(action.persona, action.name, action.age);
 
     case 'CHOOSE': {
       const { choice, event } = action;

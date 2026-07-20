@@ -28,10 +28,15 @@ export function TitleScreen({ hasSave, onBegin, onContinue }: TitleScreenProps) 
       />
 
       <div className="relative z-10 flex flex-col items-center text-center animate-fade-in-slow">
-        {/* Top flourish: laurels + SPQR */}
-        <div className="mb-8 flex items-center justify-center gap-3 text-bronze-500 animate-fade-in">
+        {/* Top flourish: laurels flanking SPQR rendered as carved text */}
+        <div className="mb-8 flex items-center justify-center gap-4 text-bronze-500 animate-fade-in">
           <Icon name="laurel-left" size={42} />
-          <Icon name="spqr" size={48} className="text-marble-600" />
+          <span
+            className="font-display select-none text-2xl font-bold tracking-[0.25em] text-marble-700 sm:text-3xl"
+            aria-label="Senatus Populusque Romanus"
+          >
+            SPQR
+          </span>
           <Icon name="laurel-right" size={42} />
         </div>
 

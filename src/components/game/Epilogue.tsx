@@ -21,6 +21,7 @@ import { PERSONAS } from '@/game/content/personas';
 interface EpilogueProps {
   resources: Resources;
   persona: PersonaId;
+  characterName?: string;
   onRestart: () => void;
 }
 
@@ -48,7 +49,7 @@ const ENDINGS: Record<string, Ending> = {
   },
 };
 
-export function Epilogue({ resources, persona, onRestart }: EpilogueProps) {
+export function Epilogue({ resources, persona, characterName, onRestart }: EpilogueProps) {
   const dominant = dominantResource(resources);
   const meta = RESOURCE_META[dominant];
   const ending = ENDINGS[dominant];
@@ -82,7 +83,16 @@ export function Epilogue({ resources, persona, onRestart }: EpilogueProps) {
         </h2>
 
         <p className="font-body mt-3 text-base italic text-bronze-600">
-          As the {personaData.name}, your journey is complete.
+          {characterName ? (
+            <>
+              <span className="font-semibold not-italic text-marble-800">
+                {characterName}
+              </span>
+              , the {personaData.name.toLowerCase()}. Your journey is complete.
+            </>
+          ) : (
+            <>As the {personaData.name}, your journey is complete.</>
+          )}
         </p>
 
         <div className="bronze-rule mx-auto mt-6 w-48" />

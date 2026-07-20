@@ -4,7 +4,7 @@ import React, { useRef } from 'react';
 import { Hud } from './Hud';
 import { EventCard } from './EventCard';
 import { EventResult } from './EventResult';
-import { EmpireMap3D as EmpireMap } from './EmpireMap3D';
+import { EmpireMap } from './EmpireMap';
 import { useGame } from '@/game/state/GameContext';
 import { currentEvent } from '@/game/state/gameReducer';
 import { ERAS } from '@/game/content/eras';
@@ -49,8 +49,15 @@ export function GameScreen() {
             Era {era.numeral} of V · {era.name}
           </p>
           <p className="font-body text-xs text-marble-500">
-            Playing as{' '}
-            <span className="font-semibold text-bronze-600">{persona.name}</span>
+            {state.characterName && (
+              <>
+                <span className="font-semibold text-marble-800">
+                  {state.characterName}
+                </span>
+                {' · '}
+              </>
+            )}
+            <span className="text-bronze-600">{persona.name}</span>
           </p>
         </div>
 

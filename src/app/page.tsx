@@ -58,7 +58,9 @@ function GameRouter() {
     case 'persona-select':
       return (
         <PersonaSelect
-          onSelect={(id: PersonaId) => dispatch({ type: 'SELECT_PERSONA', persona: id })}
+          onSelect={(id: PersonaId, name: string, age: number) =>
+            dispatch({ type: 'SELECT_PERSONA', persona: id, name, age })
+          }
           onBack={() => dispatch({ type: 'RESTART' })}
         />
       );
@@ -107,6 +109,7 @@ function GameRouter() {
         <Epilogue
           resources={state.resources}
           persona={state.persona}
+          characterName={state.characterName}
           onRestart={() => {
             clearSave();
             dispatch({ type: 'RESTART' });

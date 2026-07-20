@@ -182,6 +182,18 @@ export interface GameState {
   seenEvents: string[];
   /** Total choices made — used for scoring/flavor. */
   turn: number;
+
+  // ---- Character (Phase 2) ---------------------------------------------
+  /** The player's chosen Roman name. Empty until set on the persona screen. */
+  characterName: string;
+  /** Age in years. Starts at persona-select, advances with the eras. */
+  age: number;
+  /**
+   * Reputation (0..100). A long-term standing score, distinct from the four
+   * resources — it accumulates across the whole run from fateful choices and
+   * flavors the epilogue. Starts at 50.
+   */
+  reputation: number;
 }
 
 export interface LogEntry {
@@ -198,7 +210,7 @@ export interface LogEntry {
 
 export type GameAction =
   | { type: 'START_NEW_GAME' }
-  | { type: 'SELECT_PERSONA'; persona: PersonaId }
+  | { type: 'SELECT_PERSONA'; persona: PersonaId; name: string; age: number }
   | { type: 'ENTER_ERA' }
   | { type: 'CHOOSE'; choice: Choice; event: GameEvent }
   | { type: 'CONTINUE_AFTER_RESULT' }

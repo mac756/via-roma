@@ -33,3 +33,6 @@ next-env.d.ts
 .vscode/
 .idea/
 *.swp
+
+# unrelated local experiments
+/napoleon/

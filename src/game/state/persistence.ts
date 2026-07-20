@@ -5,8 +5,8 @@
 
 import type { GameState, SaveData } from '../types';
 
-const SAVE_KEY = 'via-roma:save:v1';
-export const SAVE_VERSION = 1;
+const SAVE_KEY = 'via-roma:save:v2';
+export const SAVE_VERSION = 2;
 
 /** True only in the browser (avoids SSR issues in `next build`). */
 function isBrowser(): boolean {
